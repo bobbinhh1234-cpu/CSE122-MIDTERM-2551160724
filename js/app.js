@@ -51,36 +51,50 @@ function render()
 }
 
 function renderList() {
-  if (!list) return;
-  list.replaceChildren(
-    ...cart.map((item) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td>
-          <img class="cart-thumb" src="${item.image}" alt="${item.name}">
-          <strong>${item.name}</strong>
-        </td>
-        <td class="list-price"></td>
-        <td>
-          <span class="qty">
-            <button class="list-reduce" type="button">−</button>
-            <span class="list-count">${item.qty}</span>
-            <button class="list-add" type="button">+</button>
-          </span>
-        </td>
-        <td class="money"></td>
-        <td><button type="button" class="list-remove">Xóa</button></td>
-      `;
+    if (!list) return;
 
-      tr.querySelector(".list-price").textContent = money(item.price);
-      tr.querySelector(".money").textContent = money(item.price * item.qty);
+    list.replaceChildren(
+        ...cart.map((item) => {
+            const tr = document.createElement("tr");
 
-      tr.querySelector(".list-reduce").addEventListener("click", () => down(item));
-      tr.querySelector(".list-add").addEventListener("click", () => add(item));
-      tr.querySelector(".list-remove").addEventListener("click", () => removeItem(item));
-      return tr;
-    })
-  );
+            tr.innerHTML = `
+                <td>
+                    <img class="cart-thumb" src="${item.image}" alt="${item.name}">
+                    <strong>${item.name}</strong>
+                </td>
+
+                <td class="list-price">${money(item.price)}</td>
+
+                <td>
+                    <span class="qty">
+                        <button class="list-reduce">−</button>
+                        <span class="list-count">${item.qty}</span>
+                        <button class="list-add">+</button>
+                    </span>
+                </td>
+
+                <td class="money">${money(item.price * item.qty)}</td>
+
+                <td>
+                    <button class="list-remove">Xóa</button>
+                </td>
+            `;
+
+            tr.querySelector(".list-reduce").addEventListener("click", () => {
+                down(item);
+            });
+
+            tr.querySelector(".list-add").addEventListener("click", () => {
+                add(item);
+            });
+
+            tr.querySelector(".list-remove").addEventListener("click", () => {
+                removeItem(item);
+            });
+
+            return tr;
+        })
+    );
 }
 
 function updateCart(){
@@ -91,30 +105,44 @@ function updateCart(){
 
 function add(p)
 {
-    const item= cart.find((x)=>x.name===p.name);
-    item? item.qty++ : cart.push({...p, qty: 1});
+    const item = cart.find((x) => x.name === p.name);
+
+    item ? item.qty++ : cart.push({...p, qty: 1});
+
     updateCart();
-    document.querySelector(".list-count").textContent=item.qty;
+    renderList();
 }
 
-function down(p)
-{
-    const item= cart.find((x)=>x.name===p.name);
+function down(p) {
+    const item = cart.find((x) => x.name === p.name);
+
+    if (!item) return;
+
     item.qty--;
+
+    if (item.qty === 0) {
+        cart = cart.filter((x) => x.name !== p.name);
+    }
+
     updateCart();
-    document.querySelector(".list-count").textContent=item.qty;
+    renderList();
+}
+
+function removeItem(p) {
+    cart = cart.filter((x) => x.name !== p.name);
+
+    updateCart();
+    renderList();
 }
 
 document.querySelector(".remove").addEventListener("click",()=>
 {
     cart=[];
     updateCart();
+    renderList();
 })
 
-function removeItem(p) {
-  cart = cart.filter((x) => (x.id ?? x.name) !== (p.id ?? p.name));
-  updateCart();
-}
+
 
 render();
 updateCart();
