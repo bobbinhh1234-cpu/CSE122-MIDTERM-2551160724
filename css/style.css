@@ -1,0 +1,167 @@
+/* Bài thi CSE122: viết CSS tại đây. */
+
+/*header*/
+
+#home{
+    display: flex;
+    position: sticky;
+    flex-direction: row;
+    justify-content: space-between;
+    gap:2px;
+    padding-bottom: 20px;
+    padding-top: 10px;
+}
+
+.left{
+    margin-left:50px;
+}
+
+.cart{
+    border-radius: 10px;
+    border:1px solid rgb(172, 153, 153);
+    margin-right:50px;
+    padding:10px;
+}
+
+#count-cart{
+    border-radius: 100%;
+    background-color:rgb(255, 136, 0);
+    padding:5px;
+}
+
+#logo{
+    height:50px;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.navigation{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nav-item{
+    padding:10px;
+}
+
+.cart{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
+    gap:5px;
+}
+
+#hero {
+    height: 420px;
+    background-image: url("../assets/images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 9%;
+}
+
+button{
+    border-radius: 10px;
+    border:rgb(255, 136, 0);
+    padding: 10px;
+    background-color: rgb(255, 136, 0);
+}
+
+button:hover{
+    background-color: rgb(196, 113, 19) ;
+}
+#catalog {
+    padding: 30px 0;
+}
+
+.tour{
+    padding-left:50px;
+    padding-right:50px;
+}
+
+.catalog-title {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.product-img {
+        height: 190px;
+        object-fit: contain;
+        background: #fff;
+      }
+.order{
+    background-color: rgb(185, 230, 248);
+}
+
+#order {
+    background-color: #eff6fb;
+    padding: 32px 0;
+}
+
+.panel {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px;
+    height: 100%;              /* hai khung cao bằng nhau */
+}
+
+.panel h2 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0f3d6e;
+    margin-bottom: 16px;
+}
+
+.cart-thumb {
+    width: 45px;
+    height: 34px;
+    object-fit: cover;
+    margin-right: 8px;
+}
+
+.money {
+    color: #b45309;
+    font-weight: bold;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 2px 8px;
+}
+
+.qty button {
+    border: none;
+    background: none;
+}
+
+.list-remove {
+    border: none;
+    background: none;
+    color: #b91c1c;
+}
+
+.total-line {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.btn-order {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: #b45309;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-order:hover {
+    background-color: #92400e;
+}

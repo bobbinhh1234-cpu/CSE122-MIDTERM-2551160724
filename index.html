@@ -10,41 +10,99 @@
 <body>
     <header id="home">
         <!-- TODO: Logo, navigation và số lượng trong giỏ -->
-        <div class="left">
-            <img id="logo" src="assets/images/logo.png">
-        </div>
-        <div class="navigation">
-            <nav>
-                <span class="nav-item">Trang chủ</span>
-                <span class="nav-item"> Tour du lịch</span>
-                <span class="nav-item"> Liên hệ</span>
-            </nav>
-        </div>
-        <div class="cart">
-            <span>Giỏ hàng</span>
-            <span id="count-cart">0</span>
-        </div>
+            <div class="left">
+                <img id="logo" src="assets/images/logo.png">
+            </div>
+            <div class="navigation">
+                <nav>
+                    <span class="nav-item">Trang chủ</span>
+                    <span class="nav-item"> Tour du lịch</span>
+                    <span class="nav-item"> Liên hệ</span>
+                </nav>
+            </div>
+            <div class="cart">
+                <span>Giỏ hàng</span>
+                <div id="count-cart">0</div>
+            </div>
     </header>
-    <main>
-        <section id="hero">
+    <main >
+            <section id="hero">
             <!-- TODO: Banner, tiêu đề, mô tả, nút liên kết -->
-             <img class="banner" src="assets/images/banner.jpg">
-             <div class="banner-text">
-                <h1>Khám phá Việt Nam tuyệt đẹp</h1>
-                <p>Những hành trình đang chờ bạn</p>
-                <button class="banner-button" href="#catalog">Khám phá tour du lịch</button>
-             </div>`
+             
+            <div class="banner-text">
+                <h1>Khám phá Việt Nam tuyệt đẹp </h1>
+                <p>những hành trình đáng nhớ cho bạn</p>
+                <button class="banner-button" href=".catalog-title">Khám phá tour du lịch</button>
+            </div>
+             
+            </section>
+        
+        <section id="catalog">
+            <div class="catalog-title">
+                <h3>Tour du lịch nổi bật</h3>
+            </div>
+            <div class="tour">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+                </div>
+            </div>
         </section>
-    <section id="catalog">~
-            <!-- TODO: 3 cards theo mockup.png -->
+        <div id="order">
+    <div class="container">
+        <div class="row g-4">
+            <section id="cart" class="col-lg-8">
+                <div class="panel">
+                    <h2>Giỏ đặt tour của bạn</h2>
 
-        </section>
-        <section id="cart">
-            <!-- TODO: Bảng giỏ hàng, tổng tiền và nút thao tác -->
-        </section>
-        <section id="checkout">
-            <!-- TODO: Form thông tin khách hàng -->
-        </section>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Tour du lịch</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số khách</th>
+                                    <th>Thành tiền</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                             <tbody id="cart-body">
+                                
+                             </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <button type="button" class="remove btn btn-outline-secondary btn-sm">Xóa giỏ hàng</button>
+                        <div class="total-line">
+                            Tổng tiền: <span id="cart-total" class="money">0 đ</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="checkout" class="col-lg-4">
+                <div class="panel">
+                    <h2>Thông tin đặt tour</h2>
+
+                    <form id="booking-form">
+                        <div class="mb-3">
+                            <label for="fullname" class="form-label fw-bold">Họ và tên *</label>
+                            <input type="text" id="fullname" class="form-control" placeholder="Nhập họ và tên" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold">Email *</label>
+                            <input type="email" id="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label fw-bold">Số điện thoại *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Nhập 10 chữ số" pattern="[0-9]{10}" required>
+                        </div>
+                        <button type="submit" class="btn-order">Đặt tour</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </div>
+    </div>
     </main>
     <footer id="contact">
         <!-- TODO: Thương hiệu, liên hệ, CSE122 -->
