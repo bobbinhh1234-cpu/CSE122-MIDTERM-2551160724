@@ -148,11 +148,14 @@ document.querySelector(".remove").addEventListener("click",()=>
 document.querySelector("#booking-form").addEventListener("submit",(e)=>{
     e.preventDefault();
     const f=e.currentTarget;
-    document.querySelector("#formStatus").classList.toggle("visi");
+    document.querySelector("#formStatus").classList.remove("visi");
     document.querySelector("#formStatus").textContent= f.checkValidity() ? `cảm ơn quý khách ${f.elements.fullname.value.trim()} đã đặt hàng`:`vui lòng nhập lại`;
     f.classList.add("was-validated");
 });
 
+document.querySelector("#booking-form").addEventListener("change",()=>{
+    document.querySelector("#formStatus").classList.add("visi");
+});
 
 render();
 updateCart();
