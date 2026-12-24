@@ -4,16 +4,19 @@ const product = [
   {
     name: "Tour Hạ Long 2N1Đ",
     price: 2990000,
+    desc:"Du thuyền, tham quan vịnh và hang động.",
     image:"assets/images/item-01.jpg"
   },
   {
     name: "Tour Hội An 3N2Đ",
     price: 4290000,
+    desc:"Phố cổ, làng nghề và ẩm thực đặc sắc.",
     image:"assets/images/item-02.jpg"
   },
   {
-    name: "Tour Hạ Long 2N1Đ",
-    price: 2990000,
+    name: "Tour Sapa 3N2Đ",
+    price: 4990000,
+    desc:"Ruộng bậc thang,Fansipan và bản làng.",
     image:"assets/images/item-03.jpg"
   }
 ];
@@ -35,10 +38,10 @@ function render()
             const col = document.createElement("div");
             col.className = "col";
             col.innerHTML=`<article class="card shadow-sm border-0 position-relative h-100" >
-                                <img class="card-img-top product-img p-3" src="${p.image}" />
+                                <img class="card-img-top product-img p-3" src="${p.image}" alt="${p.image}" />
                                 <div class="card-body d-flex flex-column">
                                 <h3 class="h5">${p.name}</h3>
-                                <p class="text-secondary">Du thuyền,tham quan vịnh và hang động.</p>
+                                <p class="text-secondary">${p.desc}</p>
                                 <p class="price fw-semibold"> </p>
                                 <div class="mt-auto d-flex gap-2">
                                 <button class="flex-grow-1 add" >+ Thêm vào giỏ</button>
@@ -142,6 +145,13 @@ document.querySelector(".remove").addEventListener("click",()=>
     renderList();
 })
 
+document.querySelector("#booking-form").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const f=e.currentTarget;
+    document.querySelector("#formStatus").classList.toggle("visi");
+    document.querySelector("#formStatus").textContent= f.checkValidity() ? `cảm ơn quý khách ${f.elements.fullname.value.trim()} đã đặt hàng`:`vui lòng nhập lại`;
+    f.classList.add("was-validated");
+});
 
 
 render();
